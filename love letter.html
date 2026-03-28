@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunflower Love Letter 🌻</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fdf4f8, #f8f1e3, #e6f0fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255,215,0,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .scene {
+      position: relative;
+      width: 440px;
+      height: 320px;
+      perspective: 1600px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #d97757, #b85c3c);
+      border-radius: 18px 18px 6px 6px;
+      box-shadow: 
+        0 30px 60px -15px rgba(184, 92, 60, 0.5),
+        inset 0 12px 25px rgba(255,255,255,0.25),
+        inset 0 -8px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transition: transform 0.5s ease;
+    }
+
+    .envelope::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 3px solid #f4c95d;
+      border-radius: 10px 10px 4px 4px;
+      opacity: 0.85;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle at 40% 40%, #f4c95d, #d4a017);
+      border-radius: 50%;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.4),
+                  inset 0 -6px 10px rgba(255,255,255,0.4);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #8b4513;
+      transition: all 1.3s ease;
+    }
+
+    /* Flap */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(145deg, #b85c3c, #9c4a2f);
+      clip-path: polygon(0 0, 50% 68%, 100% 0);
+      transition: transform 1.6s cubic-bezier(0.65, 0.05, 0.35, 1);
+      transform-origin: top;
+      z-index: 4;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.35);
+    }
+
+    /* Letter - Now centers beautifully on screen */
+    .letter {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-4deg) scale(0.82);
+      width: 364px;
+      height: 228px;
+      background: #fff9e8;
+      border: 4px solid #f4c95d;
+      border-radius: 12px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35),
+                  inset 0 0 50px rgba(255, 235, 160, 0.5);
+      padding: 28px 34px;
+      box-sizing: border-box;
+      opacity: 0;
+      z-index: 10;
+      transition: all 1.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+    }
+
+    .letter.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(3deg) scale(1);
+    }
+
+    .letter-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .letter h1 {
+      margin: 0 0 14px 0;
+      color: #d97757;
+      font-size: 22px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .letter p {
+      color: #3f2e22;
+      line-height: 1.78;
+      font-size: 14.5px;
+      text-align: center;
+      flex: 1;
+      margin: 0;
+    }
+
+    .sunflower-border {
+      text-align: center;
+      font-size: 30px;
+      letter-spacing: 14px;
+      margin-top: 6px;
+      color: #f4a261;
+      filter: drop-shadow(0 2px 5px rgba(244, 162, 97, 0.6));
+    }
+
+    .instruction {
+      position: absolute;
+      bottom: -62px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #d97757;
+      font-weight: 600;
+      font-size: 16px;
+      text-shadow: 0 2px 6px rgba(255,255,255,0.9);
+    }
+
+    /* Floating elements */
+    .floating {
+      position: absolute;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 15;
+      animation: floatGentle 3.8s ease-out forwards;
+    }
+
+    @keyframes floatGentle {
+      0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-255px) rotate(35deg) scale(1.2); }
+    }
+
+    .scene:hover .envelope:not(.opened) {
+      transform: scale(1.06) translateY(-10px);
+    }
+
+    .envelope.opened .flap {
+      transform: rotateX(-172deg);
+    }
+
+    .envelope.opened .wax-seal {
+      transform: translateX(-50%) scale(0.65) translateY(35px);
+      opacity: 0.35;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene" id="scene">
+    <div class="envelope" id="envelope">
+      <div class="flap" id="flap"></div>
+      <div class="wax-seal" id="wax">🌻</div>
+      
+      <div class="letter" id="letter">
+        <div class="letter-content">
+          <h1>My Dearest Yue 🌻</h1>
+          <p>you are the sunflower in my life — always turning toward the light, spreading warmth and beauty wherever you go. Thank you for making my world brighter every single day.<br>Ruie</p>
+          <div class="sunflower-border">🌻 🌻 🌻 🌻</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="instruction" id="instruction">Click here yue</div>
+  </div>
+
+  <script>
+    const scene = document.getElementById('scene');
+    const envelope = document.getElementById('envelope');
+    const flap = document.getElementById('flap');
+    const letter = document.getElementById('letter');
+    const instruction = document.getElementById('instruction');
+
+    let isOpen = false;
+
+    function createFloatingItem() {
+      const item = document.createElement('div');
+      item.classList.add('floating');
+      item.textContent = Math.random() > 0.6 ? '🌻' : '🌸';
+      
+      const startX = 85 + Math.random() * 270;
+      item.style.left = `${startX}px`;
+      item.style.bottom = '82px';
+      
+      const duration = 3.2 + Math.random() * 2;
+      item.style.animationDuration = `${duration}s`;
+      
+      scene.appendChild(item);
+      setTimeout(() => item.remove(), duration * 1000 + 100);
+    }
+
+    scene.addEventListener('click', () => {
+      if (!isOpen) {
+        envelope.classList.add('opened');
+        
+        setTimeout(() => {
+          letter.classList.add('show');
+          instruction.textContent = "Click again to close 💌";
+          
+          for (let i = 0; i < 13; i++) {
+            setTimeout(createFloatingItem, i * 85);
+          }
+        }, 720);
+        
+        isOpen = true;
+      } else {
+        letter.classList.remove('show');
+        
+        setTimeout(() => {
+          envelope.classList.remove('opened');
+          instruction.textContent = "Click the envelope to open 💌";
+        }, 950);
+        
+        isOpen = false;
+      }
+    });
+
+    scene.addEventListener('mouseenter', () => {
+      if (!isOpen) envelope.style.transform = 'scale(1.07) translateY(-12px)';
+    });
+
+    scene.addEventListener('mouseleave', () => {
+      if (!isOpen) envelope.style.transform = 'scale(1)';
+    });
+  </script>
+</body>
+</html>
